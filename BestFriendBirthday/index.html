@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday AQSA</title>
+<meta name="description" content="A cinematic interactive birthday experience for AQSA" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============== CUSTOM CURSOR ============== -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ============== SCROLL PROGRESS BAR ============== -->
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<!-- ============== LOADER ============== -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader-glow"></div>
+  <div class="loader-heart">
+    <svg viewBox="0 0 32 29" width="56" height="56" aria-hidden="true">
+      <path fill="url(#heartGrad)" d="M16 28.5S1.5 19.6 1.5 9.9C1.5 4.9 5.4 1 10.3 1c3 0 5.2 1.6 5.7 3.9C16.5 2.6 18.7 1 21.7 1 26.6 1 30.5 4.9 30.5 9.9 30.5 19.6 16 28.5 16 28.5Z"/>
+      <defs>
+        <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff9ec7"/>
+          <stop offset="0.5" stop-color="#c48bff"/>
+          <stop offset="1" stop-color="#8ec8ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <p class="loader-text">wrapping something special<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  <div class="loader-bar-track">
+    <div class="loader-bar-fill" id="loaderFill"></div>
+  </div>
+  <span class="loader-percent" id="loaderPercent">0%</span>
+</div>
+
+<!-- ============== NAVIGATION ============== -->
+<nav class="nav" id="mainNav" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo">A&nbsp;&amp;&nbsp;You</a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About Her</a></li>
+    <li><a href="#timeline">Our Story</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#gift">Surprise</a></li>
+    <li><a href="#cake">Celebrate</a></li>
+    <li><a href="#envelope">My Letter</a></li>
+  </ul>
+</nav>
+
+<!-- ============== CANVAS LAYERS (particles, confetti, fireworks) ============== -->
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+<!-- Floating ambient elements (hearts, butterflies, petals) -->
+<div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+<main id="top">
+
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="hero">
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora-blob blob-1"></span>
+      <span class="aurora-blob blob-2"></span>
+      <span class="aurora-blob blob-3"></span>
+    </div>
+    <div class="stars" id="starsLayer" aria-hidden="true"></div>
+
+    <div class="hero-content" id="heroContent">
+      <p class="eyebrow reveal-up">a little universe, made for</p>
+      <h1 class="hero-title">
+        <span class="gradient-text" id="typedTitle" aria-label="Happy Birthday Aqsa"></span>
+      </h1>
+      <p class="hero-sub reveal-up" style="--d:0.3s">Somewhere between all our inside jokes and our lil secrets, you became someone special to me. Today, the world celebrates you &mdash; and so do I, a little louder than everyone else.</p>
+
+      <div class="hero-photo-wrap reveal-up" style="--d:0.45s">
+        <div class="hero-photo" id="heroPhoto">
+          <img src="Herp.jpeg" alt="A cherished photo of AQSA" loading="eager" />
+          <span class="photo-ring"></span>
+        </div>
+      </div>
+
+      <div class="hero-buttons reveal-up" style="--d:0.6s">
+        <a href="#timeline" class="btn btn-primary ripple">
+          <span>Our Journey</span>
+        </a>
+        <a href="#envelope" class="btn btn-glass ripple">
+          <span>Read My Letter</span>
+        </a>
+      </div>
+    </div>
+
+    <button class="scroll-indicator" id="scrollIndicator" aria-label="Scroll down to explore">
+      <span class="scroll-mouse"><span class="scroll-dot"></span></span>
+      <span class="scroll-label">scroll to begin</span>
+    </button>
+  </section>
+
+  <!-- ============== ABOUT ============== -->
+  <section class="about" id="about">
+    <div class="section-glow"></div>
+    <div class="about-inner">
+      <div class="about-image reveal-left">
+        <div class="glass-frame">
+          <img src="smile.jpeg" alt="AQSA smiling" loading="lazy" />
+        </div>
+        <span class="deco-blob deco-1"></span>
+      </div>
+
+      <div class="about-text reveal-right">
+        <p class="eyebrow">the girl behind the name</p>
+        <h2 class="section-title">Everything about <span class="script-text">Aqsa</span></h2>
+        <div class="glass-card">
+          <p>You are the kind of friend people write books about (pta ni AI aisi pigh;la dene wali or lambi lines ku likhta i'll tell who you are)&mdash; fiercely loyal,You listen to my yapp  like it's your job and love like it's effortless and i also kinda like that .</p>
+          <p> You laugh with your whole chest, you fight for the people you love and know , and you make ordinary days feel like plot twists .</p>
+          <p>Knowing you has made ,me realize that we can be happy with ourselves we don't need any other people  . This is my small attempt to hand a little of that back to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TIMELINE ============== -->
+  <section class="timeline-section" id="timeline">
+    <p class="eyebrow center">a walk through the years</p>
+    <h2 class="section-title center">Our Friendship Timeline</h2>
+
+    <div class="timeline" id="timelineList">
+      <div class="timeline-line" aria-hidden="true"><span class="timeline-line-fill" id="timelineFill"></span></div>
+
+      <div class="timeline-item reveal-up">
+        <div class="timeline-icon">✨</div>
+        <div class="timeline-card glass-card">
+          <span class="timeline-tag">The Beginning</span>
+          <h3>The Day We Met</h3>
+          <p>Two strangers, one conversation,struggling to get into uni  and suddenly the world felt like i don't know the exact word . , but that was the start of something rare.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up">
+        <div class="timeline-icon">🌸</div>
+        <div class="timeline-card glass-card">
+          <span class="timeline-tag">Growing Closer</span>
+          <h3>Endless Conversations</h3>
+          <p>Late nights turned into long talks about everything and nothing. That's when I knew you weren't just a friend &mdash;apko to vastagona hoiyaaaa kr duu mei</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up">
+        <div class="timeline-icon">☀️</div>
+        <div class="timeline-card glass-card">
+          <span class="timeline-tag">Through It All</span>
+          <h3>Every Season, Together</h3>
+          <p>Through hard days and you being hard , you responded to me &mdash; every single time, without needing to be asked twice.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up">
+        <div class="timeline-icon">💫</div>
+        <div class="timeline-card glass-card">
+          <span class="timeline-tag">Today</span>
+          <h3>Here, Celebrating You</h3>
+          <p>Now it's your day, and I built this whole little world just to say: I'm so lucky it's you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== GALLERY ============== -->
+  <section class="gallery-section" id="gallery">
+    <p class="eyebrow center">frames worth keeping</p>
+    <h2 class="section-title center">Moments We Made</h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-card tilt reveal-up" data-caption="That golden afternoon">
+        <img src="shebeingshe.jpeg" alt="Memory with AQSA" loading="lazy" />
+        <div class="gallery-overlay"><span>Aqss Being Aqsa</span></div>
+      </div>
+      <div class="gallery-card tilt reveal-up" data-caption="Laughing about nothing">
+        <video class="gallery-video gallery-video-click" id="chkfitVideo" controls playsinline preload="metadata">
+          <source src="chkfit.mp4" type="video/mp4" />
+        </video>
+        <button class="video-play-btn" id="chkfitPlayBtn" type="button" aria-label="Play video">▶</button>
+        <div class="gallery-overlay"><span>Giving fitchecks</span></div>
+      </div>
+      <div class="gallery-card tilt reveal-up" data-caption="Our favorite tradition">
+        <img src="tradition.jpeg" alt="Memory with AQSA" loading="lazy" />
+        <div class="gallery-overlay"><span>Our favorite tradition(sorry krna)</span></div>
+      </div>
+      <div class="gallery-card tilt reveal-up" data-caption="Best trip ever">
+        <video class="gallery-video gallery-video-bg" autoplay muted loop playsinline preload="auto">
+          <source src="memory.mp4" type="video/mp4" />
+        </video>
+        <div class="gallery-overlay"><span>Best trip ever</span></div>
+      </div>
+      <div class="gallery-card tilt reveal-up" data-caption="Just us, being us">
+        <img src="chidl2.jpeg" alt="Memory with AQSA" loading="lazy" />
+        <div class="gallery-overlay"><span>Childhood Baddie </span></div>
+      </div>
+      <div class="gallery-card tilt reveal-up" data-caption="This one is my favorite">
+        <img src="fvrt.jpeg" alt="Memory with AQSA" loading="lazy" />
+        <div class="gallery-overlay"><span>This one is my favorite</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== QUOTES ============== -->
+  <section class="quotes-section" id="quotes">
+    <p class="eyebrow center">a few truths</p>
+    <h2 class="section-title center">Friendship, In Words</h2>
+
+    <div class="quotes-grid">
+      <blockquote class="quote-card reveal-up anim-float">
+        <p>"A real friend is one who walks in when the rest of the world walks out(Run to me when the word gets mean to you )."</p>
+        <cite>— on people like you</cite>
+      </blockquote>
+      <blockquote class="quote-card reveal-up anim-tilt">
+        <p>"Some friendships are quiet magic — you don't see the spell, you just feel warmer."</p>
+        <cite>— what you've always been</cite>
+      </blockquote>
+      
+      <blockquote class="quote-card reveal-up anim-float">
+        <p>"Friendship isn't a big thing, it's a million little things — and you've given me all of them."</p>
+        <cite>— thank you for that</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============== MEMORY WALL ============== -->
+  <section class="memory-wall" id="memories">
+    <p class="eyebrow center">pinned with love</p>
+    <h2 class="section-title center">The Memory Wall</h2>
+
+    <div class="polaroid-wall">
+      <figure class="polaroid reveal-up" style="--rot:-6deg"><img src="start.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>how it began through a simple reply</figcaption></figure>
+      <figure class="polaroid reveal-up" style="--rot:4deg"><img src="others.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>Pose Queen </figcaption></figure>
+      <figure class="polaroid reveal-up" style="--rot:-3deg"><img src="funky.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>Being funny & comfortable </figcaption></figure>
+      <figure class="polaroid reveal-up" style="--rot:7deg"><img src="cals.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>midnight talks</figcaption></figure>
+      <figure class="polaroid reveal-up" style="--rot:-8deg"><img src="Aqss.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>forever grateful Dr AQSS</figcaption></figure>
+      <figure class="polaroid reveal-up" style="--rot:5deg"><img src="badie.jpeg" alt="Polaroid memory" loading="lazy"><figcaption>my favorite person</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============== HIDDEN MESSAGES ============== -->
+  <section class="hidden-hearts-section" id="hiddenHearts">
+    <p class="eyebrow center">a little treasure hunt</p>
+    <h2 class="section-title center">Find the Hidden Hearts</h2>
+    <p class="section-sub center">Tap every glowing heart to unlock a secret note.</p>
+
+    <div class="hearts-field" id="heartsField">
+      <button class="hidden-heart" data-msg="You are the friend everyone hopes to find but rarely does. I found you, and tera vi ustad ban gya opr sy  " aria-label="Reveal hidden message 1">💗</button>
+      <button class="hidden-heart" data-msg="Thanks bossi for listening to my ulti batey that i did with you abt someone else ya waisy hi mera bi ovulation chal rha ho kiya pta tab." aria-label="Reveal hidden message 2">💜</button>
+      <button class="hidden-heart" data-msg="you won't believe this' — but i think you would i gave the NTS on the same date cause of you . i wanted to see ky like akhir tum ho kon dikhti kaisi i was just curious.." aria-label="Reveal hidden message 3">💙</button>
+      <button class="hidden-heart" data-msg="You don't just make me masti khor but you also motivate me  . You make it make BEST Baddie." aria-label="Reveal hidden message 4">💖</button>
+      <button class="hidden-heart" data-msg="Happy birthday to the person who made 'best friend' feel too small a word." aria-label="Reveal hidden message 5">💫</button>
+    </div>
+
+    <div class="heart-modal" id="heartModal" role="dialog" aria-modal="true" aria-labelledby="heartModalText" hidden>
+      <div class="heart-modal-backdrop" id="heartModalBackdrop"></div>
+      <div class="heart-modal-card glass-card">
+        <span class="modal-heart">💌</span>
+        <p id="heartModalText"></p>
+        <button class="btn btn-glass" id="heartModalClose">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SURPRISE GIFT ============== -->
+  <section class="gift-section" id="gift">
+    <p class="eyebrow center">one more thing</p>
+    <h2 class="section-title center">A Little Surprise</h2>
+    <p class="section-sub center">Click the box. Go on.</p>
+
+    <div class="gift-stage">
+      <div class="gift-box" id="giftBox" tabindex="0" role="button" aria-label="Open your surprise gift">
+        <div class="gift-lid" id="giftLid"></div>
+        <div class="gift-ribbon-v"></div>
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow" id="giftBow">🎀</div>
+        <div class="gift-body"></div>
+        <div class="gift-glow"></div>
+      </div>
+      <p class="gift-message glass-card" id="giftMessage" hidden>
+        Surprise! 🎉 This entire little universe was built pixel by pixel, thinking of you the whole time. Yh line to AI ny likhe kr dii but meri line sunooo . Mil Gye Apka Badan to kiya chicken kiya mutton .  Happy Birthday, Aqsa — may this year hand you everything your heart has been quietly hoping for.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============== CAKE / CELEBRATION ============== -->
+  <section class="cake-section" id="cake">
+    <p class="eyebrow center">make it official</p>
+    <h2 class="section-title center">Blow the Candles &amp; Make a Wish</h2>
+
+    <div class="cake-stage">
+      <div class="balloons" id="balloons" aria-hidden="true"></div>
+
+      <div class="cake" id="cakeEl">
+        <div class="candle-row" id="candleRow">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+        <div class="cake-top">
+          <span class="sprinkle"></span><span class="sprinkle"></span><span class="sprinkle"></span>
+          <span class="sprinkle"></span><span class="sprinkle"></span><span class="sprinkle"></span>
+        </div>
+        <div class="cake-layer layer-1"></div>
+        <div class="cake-layer layer-2"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button class="btn btn-primary ripple wish-btn" id="wishBtn">Blow the Candles 🎂</button>
+      <p class="wish-text" id="wishText" hidden>Wish granted ✨ — here's to a year as beautiful as you are       .
+       
+        ap beautiful ho mjhe lga gorjus ho
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============== ENVELOPE / LETTER ============== -->
+  <section class="envelope-section" id="envelope">
+    <p class="eyebrow center">the words I don't say enough</p>
+    <h2 class="section-title center">My To You</h2>
+    <h4>(Ansoo agye to rona mat)</h4>
+
+    <div class="envelope-stage">
+      <div class="envelope" id="envelopeEl" tabindex="0" role="button" aria-label="Open the letter from your friend">
+        <div class="envelope-back"></div>
+        <div class="letter" id="letterEl">
+          <p class="letter-greeting">My dearest Aqsa,</p>
+          <p>If you're reading this, it means you found your way through this whole little world I built for you — and I hope every corner of it made you smile at least once and made you think ary wah baai saab yh to coder nikla khair jokes aside , the way you make me smile every single day.</p>
+          <p>I don't think I say this enough, so let me say it properly: thank you. Thank you for staying listening to my yap and wallahi yh english mei khud likhi  its not ai generated i hope you  look at everything that i bui. Thank you for the calls that turned into hours, The plan that we made on that day .like wen  you walked me with like for a whole mile even though you hate to walk...</p>
+          <p>You have this quiet way of making people feel safe(likin apko mere sy kon bachaye ga)\ and completely themselves — and I am endlessly lucky to be one of the people you've done that for.</p>
+          <p>So today, of all days, I hope the universe hands you a little bit of everything you've given everyone else: warmth, softness, laughter that doesn't stop, and love that doesn't ask for anything back.</p>
+          <p class="letter-sign">Happy Birthday, AQSS<br>I hope you  have someone  whenever you feel low<br><span class="script-text">— your best friend Tayyab</span></p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-seal" id="envelopeSeal">💌</div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">tap the envelope to open</p>
+    </div>
+  </section>
+
+  <!-- ============== FINAL MESSAGE ============== -->
+  <section class="final-section" id="final">
+    <div class="night-sky" id="nightSky" aria-hidden="true"></div>
+    <div class="final-content">
+      <div class="glow-heart" aria-hidden="true">💖</div>
+      <h2 class="section-title final-title">Thank You For Being <span class="script-text">You</span></h2>
+      <p class="final-text">However far life takes us if we are in contact in late future and you need anything then  i'll make sure to help you . you should always know there's someone out here endlessly grateful for your friendship. Here's to more memories that we made even though we went like only one time outside but it was still fun  </p>
+
+      <button class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Toggle background music">
+        <span class="music-icon">♪</span>
+        <span class="music-label" id="musicLabel">Play our song</span>
+      </button>
+      <audio id="bgMusic" loop preload="none">
+        <source src="Video Project (1).mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-glass">
+    <p>Made by Hydra with <span class="footer-heart">❤️</span> for Aqsa</p>
+    <p class="footer-sub">(Wo Party &gift pending btw again happy birthday baddie ).</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
